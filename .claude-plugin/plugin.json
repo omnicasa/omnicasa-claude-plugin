@@ -9,7 +9,7 @@
     "url": "https://www.omnicasa.com"
   },
   "homepage": "https://github.com/omnicasa/Omnicasa-MCP-Server",
-  "repository": "https://github.com/omnicasa/Omnicasa-MCP-Server",
+  "repository": "https://github.com/omnicasa/omnicasa-claude-plugin",
   "license": "UNLICENSED",
   "keywords": ["omnicasa", "real-estate", "mcp", "properties", "appointments"]
 }

@@ -19,7 +19,7 @@ Once installed, Claude gets access to the Omnicasa tool catalogue:
 In Claude Code:
 
 ```
-/plugin marketplace add omnicasa/claude-plugin
+/plugin marketplace add omnicasa/omnicasa-claude-plugin
 /plugin install omnicasa@omnicasa
 ```
 
