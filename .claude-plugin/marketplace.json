@@ -1,0 +1,20 @@
+{
+  "name": "omnicasa",
+  "owner": {
+    "name": "Omnicasa",
+    "url": "https://www.omnicasa.com"
+  },
+  "description": "Official Omnicasa plugins for Claude Code",
+  "plugins": [
+    {
+      "name": "omnicasa",
+      "source": "./",
+      "description": "Connect Claude to Omnicasa: properties, appointments, users, and lookup data via mcp.omnicasa.com (OAuth2 sign-in).",
+      "author": {
+        "name": "Omnicasa"
+      },
+      "homepage": "https://www.omnicasa.com",
+      "keywords": ["omnicasa", "real-estate", "mcp"]
+    }
+  ]
+}
