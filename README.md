@@ -4,6 +4,8 @@ Work with your Omnicasa data in Claude, in plain language: check your agenda, lo
 
 The plugin connects Claude to the Omnicasa MCP server at `https://mcp.omnicasa.com/mcp`. You sign in with your own Omnicasa account, and Claude never sees your password. It works in Claude on the web, the desktop app, Cowork and Claude Code.
 
+Full help, also in Dutch and French: https://omnicasa.com/ai-support
+
 ## What you can do
 
 | Area | What Claude can do |
@@ -72,7 +74,7 @@ Private appointments are only visible to the people who can see them in Omnicasa
 
 ## Support
 
-Email support@omnicasa.com or use https://omnicasa.com/contact-support. Tell us you're using Claude and, if possible, the question you asked.
+See https://omnicasa.com/ai-support, email support@omnicasa.com or use https://omnicasa.com/contact-support. Tell us you're using Claude and, if possible, the question you asked.
 
 ## How this plugin works
 
