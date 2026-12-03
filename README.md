@@ -64,7 +64,7 @@ Any assistant that supports remote MCP servers with OAuth sign-in can connect to
 - **Sign-in:** you sign in on an Omnicasa page (OAuth). Claude gets a token for your account, not your password. You can disconnect at any time in Claude's connector settings.
 - **What Claude sees:** only the Omnicasa data it requests to answer your question, with the rights of your own Omnicasa user.
 - **What Anthropic does with it:** that falls under Anthropic's own privacy terms for Claude.
-- **What Omnicasa logs:** to improve the connector, we record which action was used, the details sent with it (for example a search term or an ID), your user and office, and which assistant made the request. File download links are removed before logging. This usage data is stored with PostHog in the EU.
+- **What Omnicasa logs:** we record which action was used, whether it worked and how long it took, which assistant made the request, and your Omnicasa user and office. We don't record what you search for, the records Claude reads or changes, or the content of your messages. This usage data is stored with PostHog in the EU.
 - **Privacy statement:** https://omnicasa.com/privacy-statement
 
 ## Troubleshooting
