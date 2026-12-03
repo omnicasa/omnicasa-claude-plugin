@@ -99,4 +99,4 @@ Raise `version` in `.claude-plugin/plugin.json`, commit and push. Users of the m
 
 ## License
 
-MIT, see [LICENSE](LICENSE).
+The files in this repository (the plugin manifest, MCP configuration and documentation) are MIT licensed, see [LICENSE](LICENSE). The Omnicasa MCP server and the Omnicasa service are not part of this repository and are not covered by this license. The Omnicasa name and logo are trademarks of Omnicasa and may not be used without permission.
