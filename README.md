@@ -19,9 +19,18 @@ Full help, also in Dutch and French: https://omnicasa.com/ai-support
 
 Claude can change data and send messages for you. Read what it is about to do before you approve it: a deleted item or a sent message can't be undone.
 
+## Skills
+
+The plugin adds three skills on top of the connection:
+
+- **omnicasa-basics**: how Claude works in Omnicasa: lookup values, required fields, confirming changes, the send flow for messages, document links and file uploads.
+- **daily-briefing**: your day at a glance: the agenda grouped by property visit, plus due and overdue tasks.
+- **listing-texts**: write or translate a property's ad text and description in Dutch, French and English from its own data, and save them after you approve.
+
 ## Example prompts
 
 - "What's on my agenda tomorrow? Split it into morning and afternoon."
+- "Write a Dutch and French ad text for property 12345."
 - "Find houses for sale in Ghent under €450,000 with at least 3 bedrooms."
 - "Create a task for me to call back the buyer of property 12345 on Friday."
 - "Prepare an email to the owner of property 12345 with our visit confirmation template. Show me a preview before you send it."
@@ -79,6 +88,7 @@ See https://omnicasa.com/ai-support, email support@omnicasa.com or use https://o
 ## How this plugin works
 
 - `.claude-plugin/plugin.json`: plugin manifest.
+- `skills/`: the three skills above, one folder each with a `SKILL.md`.
 - An icon for the directory listing, in the same folder as the manifest.
 - `.mcp.json`: declares the remote MCP server (`type: http`, streamable HTTP at `https://mcp.omnicasa.com/mcp`).
 - `.claude-plugin/marketplace.json`: makes this repo installable as a marketplace.
