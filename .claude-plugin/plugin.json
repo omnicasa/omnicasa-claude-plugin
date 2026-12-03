@@ -1,15 +1,16 @@
 {
   "name": "omnicasa",
   "displayName": "Omnicasa",
-  "description": "Connect Claude to Omnicasa: properties, appointments, users, and lookup data via the Omnicasa MCP Server (mcp.omnicasa.com). Sign-in uses your Omnicasa account (OAuth2).",
-  "version": "1.0.0",
+  "description": "Work with your Omnicasa real estate data in Claude: agenda, properties, contacts, tasks and messages. Sign in with your Omnicasa account.",
+  "version": "1.1.0",
   "author": {
     "name": "Omnicasa",
-    "email": "dirk@omnicasa.com",
+    "email": "support@omnicasa.com",
     "url": "https://www.omnicasa.com"
   },
-  "homepage": "https://github.com/omnicasa/Omnicasa-MCP-Server",
+  "homepage": "https://omnicasa.com/ai-support",
   "repository": "https://github.com/omnicasa/omnicasa-claude-plugin",
-  "license": "UNLICENSED",
-  "keywords": ["omnicasa", "real-estate", "mcp", "properties", "appointments"]
+  "privacyPolicyUrl": "https://omnicasa.com/privacy-statement",
+  "license": "MIT",
+  "keywords": ["omnicasa", "real-estate", "crm", "mcp", "properties", "appointments", "contacts", "tasks"]
 }

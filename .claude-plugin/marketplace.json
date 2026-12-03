@@ -9,7 +9,7 @@
     {
       "name": "omnicasa",
       "source": "./",
-      "description": "Connect Claude to Omnicasa: properties, appointments, users, and lookup data via mcp.omnicasa.com (OAuth2 sign-in).",
+      "description": "Work with your Omnicasa real estate data in Claude: agenda, properties, contacts, tasks and messages. Sign in with your Omnicasa account.",
       "author": {
         "name": "Omnicasa"
       },
