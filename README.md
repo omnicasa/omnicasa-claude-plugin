@@ -1,63 +1,100 @@
-# Omnicasa Claude Code Plugin
+# Omnicasa for Claude
 
-Connects Claude Code to the [Omnicasa MCP Server](https://github.com/omnicasa/Omnicasa-MCP-Server) hosted at `https://mcp.omnicasa.com`.
+Work with your Omnicasa data in Claude, in plain language: check your agenda, look up properties and contacts, create tasks or prepare a message.
 
-Once installed, Claude gets access to the Omnicasa tool catalogue:
+The plugin connects Claude to the Omnicasa MCP server at `https://mcp.omnicasa.com/mcp`. You sign in with your own Omnicasa account, and Claude never sees your password. It works in Claude on the web, the desktop app, Cowork and Claude Code.
 
-| Tool | Description |
-|------|-------------|
-| `get_current_user_info` | Get authenticated user info |
-| `list_users` | List users with filtering |
-| `list_properties` | Search properties with pagination |
-| `get_property_preview` | Get property details by ID |
-| `list_appointments` | List appointments by date range |
-| `get_appointment` | Get appointment by ID |
-| `lookup_data` | Fetch lookup/reference data |
+## What you can do
+
+| Area | What Claude can do |
+|------|--------------------|
+| Agenda | List, open, create, update and delete appointments. Private appointments of colleagues stay private. |
+| Properties | Search and open properties, create and edit them, and work with pictures, rooms, documents, videos, portals, costs, construction, finance and administration details. Delete a property. |
+| Contacts | Search and open contacts, create, edit and delete them, and see their relations, documents, history and proposals. |
+| Tasks | List, open, create, update and delete tasks. |
+| Messages | List message templates and types, preview a message, send it and check its status. |
+| Search and reference data | Global search, the users of your office and lookup lists (property types, statuses and so on). Upload files to a property or contact. |
+
+Claude can change data and send messages for you. Read what it is about to do before you approve it: a deleted item or a sent message can't be undone.
+
+## Example prompts
+
+- "What's on my agenda tomorrow? Split it into morning and afternoon."
+- "Find houses for sale in Ghent under €450,000 with at least 3 bedrooms."
+- "Create a task for me to call back the buyer of property 12345 on Friday."
+- "Prepare an email to the owner of property 12345 with our visit confirmation template. Show me a preview before you send it."
 
 ## Installation
 
-In Claude Code:
+### Claude (web, desktop and Cowork)
+
+1. Click **Customize** in the left sidebar.
+2. Go to **Plugins**, click **Add** and choose **Add marketplace**.
+3. Choose **Add from repository**, enter `omnicasa/omnicasa-claude-plugin` and click **Sync**.
+4. Install the **Omnicasa** plugin with the **+** icon.
+5. Open the plugin, go to **Connectors** and click **Connect**.
+6. Sign in with your Omnicasa email and password. You are sent back to Claude.
+
+### Claude Code
 
 ```
 /plugin marketplace add omnicasa/omnicasa-claude-plugin
 /plugin install omnicasa@omnicasa
 ```
 
-Then authenticate (one-time, opens your browser to sign in with your Omnicasa account):
+Then run `/mcp`, select **omnicasa** and choose **Authenticate**. Your browser opens to sign in with your Omnicasa account. Claude Code finds the sign-in server through the MCP server's OAuth metadata, so you don't need API keys or environment variables.
 
-```
-/mcp
-```
+### Other AI assistants
 
-Select **omnicasa** and choose **Authenticate**. Claude Code discovers the OAuth2 server (Ory Hydra) automatically via the MCP server's `/.well-known/oauth-protected-resource` metadata and uses PKCE + dynamic client registration — no API keys or environment variables required.
+Any assistant that supports remote MCP servers with OAuth sign-in can connect to `https://mcp.omnicasa.com/mcp`.
 
-## How it works
+## Your data and privacy
 
-- `.claude-plugin/plugin.json` — plugin manifest.
-- `.mcp.json` — declares the remote MCP server (`type: http`, streamable HTTP transport at `https://mcp.omnicasa.com/mcp`).
-- `.claude-plugin/marketplace.json` — makes this repo directly installable as a marketplace.
+- **Sign-in:** you sign in on an Omnicasa page (OAuth). Claude gets a token for your account, not your password. You can disconnect at any time in Claude's connector settings.
+- **What Claude sees:** only the Omnicasa data it requests to answer your question, with the rights of your own Omnicasa user.
+- **What Anthropic does with it:** that falls under Anthropic's own privacy terms for Claude.
+- **What Omnicasa logs:** to improve the connector, we record which action was used, the details sent with it (for example a search term or an ID), your user and office, and which assistant made the request. File download links are removed before logging. This usage data is stored with PostHog in the EU.
+- **Privacy statement:** https://omnicasa.com/privacy-statement
 
-## Local development / testing
+## Troubleshooting
+
+**"Your office doesn't have access to Omnicasa in this AI assistant yet"**
+Your office isn't enabled for the connector yet. Request access at https://omnicasa.com/ai-early-access. Once your office is enabled it works within a minute; you don't need to reconnect.
+
+**Claude doesn't use Omnicasa**
+Check that the Omnicasa connector is on for this chat (**+** icon, then **Connectors**). Mentioning Omnicasa in your question also helps.
+
+**Sign-in fails or keeps asking to sign in**
+Disconnect Omnicasa in the connector settings and connect again. In Claude Code, run `/mcp`, select **omnicasa** and authenticate again. Check that you can sign in to Omnicasa itself with the same email and password.
+
+**I don't see a colleague's appointment**
+Private appointments are only visible to the people who can see them in Omnicasa. Claude follows the same rule.
+
+## Support
+
+Email support@omnicasa.com or use https://omnicasa.com/contact-support. Tell us you're using Claude and, if possible, the question you asked.
+
+## How this plugin works
+
+- `.claude-plugin/plugin.json`: plugin manifest.
+- `.claude-plugin/icon.png`: listing icon.
+- `.mcp.json`: declares the remote MCP server (`type: http`, streamable HTTP at `https://mcp.omnicasa.com/mcp`).
+- `.claude-plugin/marketplace.json`: makes this repo installable as a marketplace.
+
+### Local development
 
 ```bash
-# Validate manifest + marketplace schema
+# Validate the manifest, the marketplace and the directory checks
 claude plugin validate .
 
 # Run a session with the plugin loaded from disk
 claude --plugin-dir .
 ```
 
-Or inside Claude Code:
+### Releasing
 
-```
-/plugin marketplace add /path/to/this/repo
-/plugin install omnicasa@omnicasa
-```
+Raise `version` in `.claude-plugin/plugin.json`, commit and push. Users of the marketplace pick it up with `/plugin marketplace update omnicasa`. Once the plugin is in the Claude directory, every new version on the tracked branch is checked again by Anthropic before it goes live.
 
-## Updating
+## License
 
-Bump `version` in `.claude-plugin/plugin.json`, commit, and push. Users pick up the new version with:
-
-```
-/plugin marketplace update omnicasa
-```
+MIT, see [LICENSE](LICENSE).
