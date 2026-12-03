@@ -79,7 +79,7 @@ See https://omnicasa.com/ai-support, email support@omnicasa.com or use https://o
 ## How this plugin works
 
 - `.claude-plugin/plugin.json`: plugin manifest.
-- `.claude-plugin/icon.png`: listing icon.
+- An icon for the directory listing, in the same folder as the manifest.
 - `.mcp.json`: declares the remote MCP server (`type: http`, streamable HTTP at `https://mcp.omnicasa.com/mcp`).
 - `.claude-plugin/marketplace.json`: makes this repo installable as a marketplace.
 
