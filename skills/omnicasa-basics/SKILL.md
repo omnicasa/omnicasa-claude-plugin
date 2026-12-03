@@ -48,7 +48,3 @@ Track delivery with `check_send_message_status` and the returned session ID.
 - **Private appointments** of colleagues come back with the subject hidden: call them private.
 - **Portals**: in `list_property_portals`, `Source: "MediaPubPlans"` lists real publications; `Source: "context-menus"` lists configured portal links only, so the property's publication status is unknown.
 - **Languages**: property texts exist per language, `textLanguageId` 1=NL, 2=FR, 3=EN, 4=DE. Answer in the user's language.
-
-## Files the user attached (Claude)
-
-Claude can't pass a file to a tool directly. Use `prepare_file_upload` with the file's name and size, run the returned `command` in the code sandbox on the real file path, then pass the `uploadId` to the upload tool (for example `property_picture`, `property_document`, `person_document`) within 15 minutes. If the upload command can't reach the host, the user adds the returned domain under Settings → Capabilities → allowed domains (on Team and Enterprise an owner does this).

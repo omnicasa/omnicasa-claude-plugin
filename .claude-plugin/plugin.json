@@ -2,7 +2,7 @@
   "name": "omnicasa",
   "displayName": "Omnicasa",
   "description": "Work with your Omnicasa real estate data in Claude: agenda, properties, contacts, tasks and messages. Sign in with your Omnicasa account.",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "author": {
     "name": "Omnicasa",
     "email": "support@omnicasa.com",

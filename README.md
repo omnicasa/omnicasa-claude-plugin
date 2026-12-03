@@ -23,7 +23,7 @@ Claude can change data and send messages for you. Read what it is about to do be
 
 The plugin adds three skills on top of the connection:
 
-- **omnicasa-basics**: how Claude works in Omnicasa: lookup values, required fields, confirming changes, the send flow for messages, document links and file uploads.
+- **omnicasa-basics**: how Claude works in Omnicasa: lookup values, required fields, confirming changes, the send flow for messages and document links.
 - **daily-briefing**: your day at a glance: the agenda grouped by property visit, plus due and overdue tasks.
 - **listing-texts**: write or translate a property's ad text and description in Dutch, French and English from its own data, and save them after you approve.
 
