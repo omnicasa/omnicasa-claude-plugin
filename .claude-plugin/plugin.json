@@ -9,8 +9,18 @@
     "url": "https://www.omnicasa.com"
   },
   "homepage": "https://omnicasa.com/ai-support",
+  "documentationUrl": "https://omnicasa.com/ai-support",
   "repository": "https://github.com/omnicasa/omnicasa-claude-plugin",
   "privacyPolicyUrl": "https://omnicasa.com/privacy-statement",
   "license": "MIT",
-  "keywords": ["omnicasa", "real-estate", "crm", "mcp", "properties", "appointments", "contacts", "tasks"]
+  "keywords": [
+    "omnicasa",
+    "real-estate",
+    "crm",
+    "mcp",
+    "properties",
+    "appointments",
+    "contacts",
+    "tasks"
+  ]
 }
