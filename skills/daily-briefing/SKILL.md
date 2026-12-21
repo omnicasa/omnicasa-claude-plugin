@@ -9,7 +9,7 @@ The briefing covers one day (today unless the user names another), for the curre
 
 ## Steps
 
-1. **Agenda.** Call `list_appointments` with `from` and `to` set to that day and `groupBy: "property-user"`. `Groups[]` holds visits for one property and one agent within 180 minutes; `Records[]` holds the remaining appointments. Done when every appointment in `Window` is placed in one or the other; if `Window.Truncated` is true, say the day has more than shown.
+1. **Agenda.** Call `list_appointments` with `from` and `to` set to that day and `groupBy: "property-user"`. `Groups[]` holds visits for one property and one user within 180 minutes; `Records[]` holds the remaining appointments. Done when every appointment in `Window` is placed in one or the other; if `Window.Truncated` is true, say the day has more than shown.
 2. **Tasks.** Call `list_tasks` with `isNotDone: true`, `fromDate` 30 days before the day and `toDate` the day itself. Tasks dated that day are **due**; earlier ones are **overdue**. Done when every returned task sits in one of the two.
 3. **Brief.** Write it in the user's language:
 
